@@ -17,13 +17,22 @@
 
 const AMBTO_NOTICIAS = [
   {
+    titulo: "Presidente da AMBTO apresenta Geoportal sobre Queimadas ao Conselho Municipal de Meio Ambiente de Palmas",
+    data: "2026-12-10",
+    resumo: "O presidente da <strong>AMBTO</strong>, eng. ambiental <strong>Tiago Sodré</strong>, apresentou nesta quinta-feira (10) o <strong>Geoportal sobre Queimadas em Palmas</strong> na reunião ordinária do <strong>Conselho Municipal de Meio Ambiente</strong>. Gratuita e aberta ao público, a ferramenta reúne <strong>41 anos de dados de satélite</strong> (1985 a 2025) e mostra que <strong>76,7% do território</strong> do município já queimou ao menos uma vez no período. O objetivo é contribuir com o planejamento, a prevenção e a fiscalização das queimadas na capital.",
+    imagem: "assets/images/noticias/apresentacao-geoportal-AMBTO_queimadas.jpg",
+    legenda: "Geoportal sobre Queimadas em Palmas (1985-2025), apresentado ao Conselho Municipal de Meio Ambiente",
+    link: "noticias/webgis-queimadas-palmas-1985-2025.html",
+    destaque: true
+  },
+  {
     titulo: "Comissão Eleitoral publica normas da eleição de conselheiro da AMBTO no CREA-TO para o triênio 2027-2029",
     data: "2026-12-04",
     resumo: "A <strong>Comissão Eleitoral Especial</strong> publicou a <strong>Resolução CEE/AMBTO nº 01/2026</strong>, com as normas da eleição do conselheiro da AMBTO no <strong>CREA-TO</strong> para o triênio <strong>2027-2029</strong>. A votação será em <strong>18 de dezembro de 2026</strong>, das <strong>12h às 18h</strong>, na Plêiade Agro, em Palmas. As chapas podem se inscrever até as <strong>23h59 de 15/12</strong>, pelo e-mail <strong>cee.ambto@gmail.com</strong>.",
     imagem: "assets/images/noticias/normas-eleicao-conselheiro-crea-to-2027-2029.jpg",
     legenda: "Comissão Eleitoral publica normas para a eleição dos representantes da AMBTO no Plenário do CREA-TO — triênio 2027-2029",
     link: "noticias/resolucao-cee-normas-eleicao-conselheiro-crea-to-2027-2029.html",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "CEZEE aprova por unanimidade nova proposta do Zoneamento Ecológico-Econômico do Tocantins",
