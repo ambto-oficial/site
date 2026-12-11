@@ -17,13 +17,22 @@
 
 const AMBTO_NOTICIAS = [
   {
+    titulo: "Atualização da Lei da Engenharia avança no Senado e aguarda votação no Plenário",
+    data: "2026-12-11",
+    resumo: "O <strong>PL nº 1.024/2020</strong>, que atualiza a <strong>Lei nº 5.194/1966</strong>, passou pelas comissões do Senado e aguarda votação no Plenário. O texto reduz a multa da anuidade em atraso, fixa prazos para registro no <strong>Crea</strong> e altera a composição do <strong>Confea</strong>. Senadores podem apresentar emendas até 16 de dezembro.",
+    imagem: "assets/images/noticias/pl-1024-congresso.jpg",
+    legenda: "Imagem ilustrativa",
+    link: "noticias/pl-1024-2020-lei-engenharia-senado.html",
+    destaque: true
+  },
+  {
     titulo: "Presidente da AMBTO apresenta Geoportal sobre Queimadas ao Conselho Municipal de Meio Ambiente de Palmas",
     data: "2026-12-10",
     resumo: "O presidente da <strong>AMBTO</strong>, eng. ambiental <strong>Tiago Sodré</strong>, apresentou nesta quinta-feira (10) o <strong>Geoportal sobre Queimadas em Palmas</strong> na reunião ordinária do <strong>Conselho Municipal de Meio Ambiente</strong>. Gratuita e aberta ao público, a ferramenta reúne <strong>41 anos de dados de satélite</strong> (1985 a 2025) e mostra que <strong>76,7% do território</strong> do município já queimou ao menos uma vez no período. O objetivo é contribuir com o planejamento, a prevenção e a fiscalização das queimadas na capital. <a href='https://my-project-01-465216.projects.earthengine.app/view/queimadas-palmas1985-2025' target='_blank' rel='noopener' style='color:var(--verde);font-weight:700;text-decoration:underline'>Acesse o Geoportal</a>.",
     imagem: "assets/images/noticias/apresentacao-geoportal-AMBTO_queimadas.jpg",
     legenda: "Geoportal sobre Queimadas em Palmas (1985-2025), apresentado ao Conselho Municipal de Meio Ambiente",
     link: "noticias/webgis-queimadas-palmas-1985-2025.html",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "Comissão Eleitoral publica normas da eleição de conselheiro da AMBTO no CREA-TO para o triênio 2027-2029",
