@@ -17,13 +17,23 @@
 
 const AMBTO_NOTICIAS = [
   {
+    titulo: "Conheça Gutierres Torquato, indicado para a presidência do Naturatins a partir de 2027",
+    data: "2026-12-13",
+    resumo: "O deputado estadual <strong>Gutierres Torquato</strong> foi anunciado pelo governador eleito Vicentinho Júnior para presidir o <strong>Naturatins</strong> a partir de 2027. A <strong>AMBTO</strong> levantou a trajetória dele e as 446 matérias que apresentou na Assembleia Legislativa, com destaque para as propostas sobre meio ambiente e licenciamento.",
+    imagem: "assets/images/noticias/gutierres-torquato-naturatins.jpg",
+    legenda: "Foto: reprodução/Jornal Opção",
+    posicaoImagem: "top",
+    link: "noticias/gutierres-torquato-perfil-naturatins-2027.html",
+    destaque: true
+  },
+  {
     titulo: "Atualização da Lei da Engenharia avança no Senado e aguarda votação no Plenário",
     data: "2026-12-11",
     resumo: "O <strong>PL nº 1.024/2020</strong>, que atualiza a <strong>Lei nº 5.194/1966</strong>, passou pelas comissões do Senado e aguarda votação no Plenário. O texto reduz a multa da anuidade em atraso, fixa prazos para registro no <strong>Crea</strong> e altera a composição do <strong>Confea</strong>. Senadores podem apresentar emendas até 16 de dezembro.",
     imagem: "assets/images/noticias/pl-1024-congresso.jpg",
     legenda: "Imagem ilustrativa",
     link: "noticias/pl-1024-2020-lei-engenharia-senado.html",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "Presidente da AMBTO apresenta Geoportal sobre Queimadas ao Conselho Municipal de Meio Ambiente de Palmas",
