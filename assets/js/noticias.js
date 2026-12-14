@@ -20,7 +20,7 @@ const AMBTO_NOTICIAS = [
     titulo: "A fila do CAR no Tocantins: 59.796 cadastros aguardam análise, e 30.508 esperam a resposta dos proprietários",
     data: "2026-12-14",
     resumo: "O governador eleito falou em 15 mil CARs represados no Naturatins. A AMBTO foi às bases oficiais do SICAR e do Serviço Florestal Brasileiro: a fila é bem maior, a análise saltou em novembro de 2026, e 7 em cada 10 cadastros analisados voltaram ao proprietário com pendência. Veja os números mês a mês, por município e o prazo para responder.",
-    imagem: "assets/images/noticias/fila-do-car-tocantins.jpg",
+    imagem: "assets/images/noticias/fila-do-car-tocantins.jpg?v=2",
     legenda: "Gráfico: AMBTO, com dados do SICAR e do Painel da Regularização Ambiental (SFB)",
     link: "noticias/fila-do-car-tocantins-2026.html",
     destaque: true
