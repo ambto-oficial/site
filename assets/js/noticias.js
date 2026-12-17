@@ -17,13 +17,22 @@
 
 const AMBTO_NOTICIAS = [
   {
+    titulo: "AMBTO define conselheiros para representação junto ao Crea-TO para o triênio 2027-2029",
+    data: "2026-12-17",
+    resumo: "Os engenheiros ambientais Cláudio André da Costa Macedo (titular) e Itamar Xavier da Silva (suplente) foram eleitos por aclamação para representar a AMBTO no Plenário do Crea-TO no triênio 2027-2029. A Comissão Eleitoral Especial homologou a chapa, única inscrita, e o resultado em 17 de dezembro de 2026.",
+    imagem: "assets/images/noticias/conselheiros-ambto-crea-to-2027-2029.jpg",
+    legenda: "Conselheiros eleitos da AMBTO junto ao Crea-TO para o triênio 2027-2029",
+    link: "noticias/ambto-define-conselheiros-crea-to-2027-2029.html",
+    destaque: true
+  },
+  {
     titulo: "A fila do CAR no Tocantins: 59.796 cadastros aguardam análise, e 30.508 esperam a resposta dos proprietários",
     data: "2026-12-14",
     resumo: "O governador eleito falou em 15 mil CARs represados no Naturatins. A AMBTO foi às bases oficiais do SICAR e do Serviço Florestal Brasileiro: a fila é bem maior, a análise saltou em novembro de 2026, e 7 em cada 10 cadastros analisados voltaram ao proprietário com pendência. Veja os números mês a mês, por município e o prazo para responder.",
     imagem: "assets/images/noticias/fila-do-car-tocantins.jpg?v=2",
     legenda: "Gráfico: AMBTO, com dados do SICAR e do Painel da Regularização Ambiental (SFB)",
     link: "noticias/fila-do-car-tocantins-2026.html",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "Conheça Gutierres Torquato, indicado para a presidência do Naturatins a partir de 2027",
