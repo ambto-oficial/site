@@ -1,33 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Substitua ambto-oficial.github.io/site pela URL real do site -->
   <url>
-    <loc>https://ambto-oficial.github.io/site/</loc>
+    <loc>https://ambto.org.br/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://ambto-oficial.github.io/site/sobre.html</loc>
+    <loc>https://ambto.org.br/sobre.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://ambto-oficial.github.io/site/programa.html</loc>
+    <loc>https://ambto.org.br/programa.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://ambto-oficial.github.io/site/noticias.html</loc>
+    <loc>https://ambto.org.br/noticias.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://ambto-oficial.github.io/site/galeria.html</loc>
+    <loc>https://ambto.org.br/galeria.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ambto-oficial.github.io/site/contato.html</loc>
+    <loc>https://ambto.org.br/contato.html</loc>
     <changefreq>yearly</changefreq>
     <priority>0.6</priority>
   </url>
