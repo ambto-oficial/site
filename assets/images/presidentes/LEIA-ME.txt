@@ -1,0 +1,11 @@
+Fotos do mural de presidentes (seção "Mural de Presidentes" em sobre.html).
+Formato: JPG quadrado, cerca de 400x400 px, rosto centralizado.
+Nomes esperados:
+  01-dalvirene-mendes.jpg
+  02-itamar-xavier.jpg
+  03-juarez-pereira.jpg
+  04-antonio-rodrigues.jpg
+  05-loane-ariela.jpg
+  06-rafael-marcolino.jpg
+  07-tiago-sodre.jpg
+Enquanto a foto não existir, o card mostra as iniciais.
