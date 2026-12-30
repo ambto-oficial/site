@@ -17,13 +17,22 @@
 
 const AMBTO_NOTICIAS = [
   {
+    titulo: "Naturatins define regras para dispensa de licenciamento em intervenções de baixo impacto em APP",
+    data: "2026-12-30",
+    resumo: "O Naturatins publicou a Instrução Normativa nº 16/2026, que regulamenta a emissão automática, pelo SIGAM, da dispensa de licenciamento para intervenções pontuais de baixo impacto em APP. Veja o que pode ser declarado, o que fica de fora e quais documentos são exigidos.",
+    imagem: "assets/images/noticias/naturatins-ddla-app.jpg",
+    legenda: "Ilustração esquemática, sem escala: AMBTO",
+    link: "noticias/naturatins-ddla-app-2026.html",
+    destaque: true
+  },
+  {
     titulo: "AMBTO define conselheiros para representação junto ao Crea-TO para o triênio 2027-2029",
     data: "2026-12-17",
     resumo: "Os engenheiros ambientais Cláudio André da Costa Macedo (titular) e Itamar Xavier da Silva (suplente) foram eleitos por aclamação para representar a AMBTO no Plenário do Crea-TO no triênio 2027-2029. A Comissão Eleitoral Especial homologou a chapa, única inscrita, e o resultado em 17 de dezembro de 2026.",
     imagem: "assets/images/noticias/conselheiros-ambto-crea-to-2027-2029.jpg",
     legenda: "Conselheiros eleitos da AMBTO junto ao Crea-TO para o triênio 2027-2029",
     link: "noticias/ambto-define-conselheiros-crea-to-2027-2029.html",
-    destaque: true
+    destaque: false
   },
   {
     titulo: "A fila do CAR no Tocantins: 59.796 cadastros aguardam análise, e 30.508 esperam a resposta dos proprietários",
