@@ -29,7 +29,7 @@
     gtag('config', 'G-TN5VZJXFKW');
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css?v=2" />
+  <link rel="stylesheet" href="assets/css/style.css?v=3" />
 </head>
 <body>
 
@@ -57,7 +57,21 @@
   <!-- ── PAGE HEADER ── -->
   <header class="page-header">
     <div class="container">
-      <h1>Notícias</h1>
+      <div class="page-header-linha">
+        <h1>Notícias</h1>
+        <!-- Busca de notícias: lupa que abre o campo -->
+        <form class="noticias-busca" role="search" id="noticiasBusca" onsubmit="return false">
+          <div class="noticias-busca-campo">
+            <label for="buscaNoticias" class="noticias-busca-status">Pesquisar notícias</label>
+            <input type="search" id="buscaNoticias" name="q" placeholder="Pesquisar notícias" autocomplete="off" enterkeyhint="search" tabindex="-1" />
+            <button type="button" class="noticias-busca-limpar" id="buscaLimpar" aria-label="Fechar pesquisa">×</button>
+          </div>
+          <button type="button" class="noticias-busca-lupa" id="buscaAbrir" aria-label="Pesquisar notícias" aria-expanded="false" aria-controls="buscaNoticias">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>
+          </button>
+          <p class="noticias-busca-status" id="buscaStatus" aria-live="polite"></p>
+        </form>
+      </div>
       <p>Fique por dentro dos eventos, comunicados e novidades da AMBTO</p>
     </div>
   </header>
@@ -65,17 +79,6 @@
   <!-- ── NOTÍCIAS ── -->
   <section class="section">
     <div class="container">
-      <!-- Busca de notícias -->
-      <form class="noticias-busca" role="search" id="noticiasBusca" onsubmit="return false">
-        <label for="buscaNoticias">Pesquisar notícias</label>
-        <div class="noticias-busca-campo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="search" id="buscaNoticias" name="q" placeholder="Ex.: CAR, licenciamento, Naturatins" autocomplete="off" enterkeyhint="search" />
-          <button type="button" class="noticias-busca-limpar" id="buscaLimpar" aria-label="Limpar pesquisa">×</button>
-        </div>
-        <p class="noticias-busca-status" id="buscaStatus" aria-live="polite"></p>
-      </form>
-
       <!-- Notícia em destaque (gerada via JS) -->
       <div id="noticiaDestaque" style="margin-bottom:3rem"></div>
 
@@ -144,6 +147,6 @@
   </footer>
 
   <script src="assets/js/noticias.js?v=47"></script>
-  <script src="assets/js/main.js?v=4"></script>
+  <script src="assets/js/main.js?v=5"></script>
 </body>
 </html>
