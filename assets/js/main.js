@@ -239,17 +239,166 @@ document.querySelectorAll('#footerYear').forEach(el => {
   // Grid paginado (excluindo destaque) — mais recente primeiro
   const semDestaque = sorted.filter(n => n !== destaqueItem);
 
+  // ── Busca ──
+  // Sem acento e sem diferença entre maiúsculas e minúsculas.
+  function normalizar(txt) {
+    return txt.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  }
+  function semTags(html) {
+    const div = document.createElement('div');
+    div.innerHTML = html || '';
+    return div.textContent;
+  }
+  const indice = new Map(sorted.map(n => [n, normalizar(
+    [n.titulo, semTags(n.resumo), n.legenda || '', formatarData(n.data)].join(' ')
+  )]));
+
+  const campoBusca  = document.getElementById('buscaNoticias');
+  const btnLimpar   = document.getElementById('buscaLimpar');
+  const statusBusca = document.getElementById('buscaStatus');
+  const rotulo      = document.getElementById('noticiasRotulo');
+  const titulo      = document.getElementById('noticiasTitulo');
+  const verMais     = document.getElementById('noticiasVerMais');
+  let termos = [];
+
+  // Começo de palavra: "car" acha "CAR" e "cartão", mas não "Macedo".
+  function inicioDePalavra(texto, pos) {
+    return pos === 0 || !/[a-z0-9]/.test(texto[pos - 1]);
+  }
+  function contem(texto, termo) {
+    let p = texto.indexOf(termo);
+    while (p !== -1) {
+      if (inicioDePalavra(texto, p)) return true;
+      p = texto.indexOf(termo, p + 1);
+    }
+    return false;
+  }
+
+  function escaparHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  // Marca os termos encontrados no título e no resumo dos cards, só nos textos (não mexe em links).
+  function destacar(raiz) {
+    if (!termos.length) return;
+    raiz.querySelectorAll('.noticia-card h3, .noticia-card p').forEach(el => {
+      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      const nos = [];
+      while (walker.nextNode()) nos.push(walker.currentNode);
+      nos.forEach(no => {
+        const original = no.nodeValue;
+        // Texto normalizado letra a letra, para achar a posição certa no original.
+        let norm = '';
+        const mapa = [];
+        for (let i = 0; i < original.length; i++) {
+          const c = normalizar(original[i]);
+          for (let k = 0; k < c.length; k++) { norm += c[k]; mapa.push(i); }
+        }
+        const faixas = [];
+        termos.forEach(t => {
+          let p = norm.indexOf(t);
+          while (p !== -1) {
+            if (inicioDePalavra(norm, p)) {
+              faixas.push([mapa[p], mapa[p + t.length - 1] + 1]);
+              p = norm.indexOf(t, p + t.length);
+            } else {
+              p = norm.indexOf(t, p + 1);
+            }
+          }
+        });
+        if (!faixas.length) return;
+        faixas.sort((a, b) => a[0] - b[0]);
+        const unidas = [];
+        faixas.forEach(f => {
+          const u = unidas[unidas.length - 1];
+          if (u && f[0] <= u[1]) u[1] = Math.max(u[1], f[1]); else unidas.push([f[0], f[1]]);
+        });
+        const frag = document.createDocumentFragment();
+        let pos = 0;
+        unidas.forEach(([a, b]) => {
+          if (a > pos) frag.appendChild(document.createTextNode(original.slice(pos, a)));
+          const m = document.createElement('mark');
+          m.textContent = original.slice(a, b);
+          frag.appendChild(m);
+          pos = b;
+        });
+        if (pos < original.length) frag.appendChild(document.createTextNode(original.slice(pos)));
+        no.parentNode.replaceChild(frag, no);
+      });
+    });
+  }
+
   function renderPage() {
+    if (termos.length) {
+      // Pesquisa: procura em todas as notícias, inclusive a do destaque, e mostra todas as encontradas.
+      const achadas = sorted.filter(n => termos.every(t => contem(indice.get(n), t)));
+      if (destaqueEl) destaqueEl.style.display = 'none';
+      if (rotulo) rotulo.textContent = 'Resultado da pesquisa';
+      if (titulo) titulo.innerHTML = achadas.length === 0
+        ? 'Nenhuma notícia <span>encontrada</span>'
+        : achadas.length === 1
+        ? '1 notícia <span>encontrada</span>'
+        : `${achadas.length} notícias <span>encontradas</span>`;
+      if (statusBusca) statusBusca.textContent = achadas.length
+        ? `${achadas.length === 1 ? '1 notícia encontrada' : achadas.length + ' notícias encontradas'} para “${campoBusca.value.trim()}”.`
+        : `Nenhuma notícia encontrada para “${campoBusca.value.trim()}”.`;
+      noticiasGrid.innerHTML = achadas.length
+        ? achadas.map(criarCard).join('')
+        : `<div class="noticias-busca-vazio"><strong>Nenhuma notícia encontrada para “${escaparHtml(campoBusca.value.trim())}”</strong>Tente outra palavra, confira a grafia ou use um termo mais curto, como “CAR” ou “licenciamento”.</div>`;
+      destacar(noticiasGrid);
+      if (verMais) verMais.style.display = 'none';
+      return;
+    }
+
+    if (destaqueEl) destaqueEl.style.display = '';
+    if (rotulo) rotulo.textContent = 'Todas as notícias';
+    if (titulo) titulo.innerHTML = 'Últimas <span>publicações</span>';
+    if (statusBusca) statusBusca.textContent = '';
+
     const slice = semDestaque.slice(0, currentPage * PER_PAGE);
     noticiasGrid.innerHTML = slice.map(criarCard).join('');
 
-    const verMais = document.getElementById('noticiasVerMais');
     if (verMais) {
       verMais.style.display = slice.length < semDestaque.length ? 'block' : 'none';
     }
   }
 
-  renderPage();
+  function aplicarBusca(atualizarEndereco) {
+    const q = campoBusca ? campoBusca.value.trim() : '';
+    termos = normalizar(q).split(/\s+/).filter(Boolean);
+    if (btnLimpar) btnLimpar.classList.toggle('visivel', q.length > 0);
+    renderPage();
+    if (atualizarEndereco && window.history && history.replaceState) {
+      const url = new URL(window.location.href);
+      if (q) url.searchParams.set('q', q); else url.searchParams.delete('q');
+      history.replaceState(null, '', url);
+    }
+  }
+
+  if (campoBusca) {
+    // Link direto para uma pesquisa: noticias.html?q=CAR
+    const qInicial = new URLSearchParams(window.location.search).get('q');
+    if (qInicial) campoBusca.value = qInicial;
+
+    let espera;
+    campoBusca.addEventListener('input', () => {
+      clearTimeout(espera);
+      espera = setTimeout(() => aplicarBusca(true), 150);
+    });
+    campoBusca.addEventListener('keydown', e => {
+      if (e.key === 'Enter') { e.preventDefault(); clearTimeout(espera); aplicarBusca(true); campoBusca.blur(); }
+      if (e.key === 'Escape' && campoBusca.value) { campoBusca.value = ''; aplicarBusca(true); }
+    });
+    if (btnLimpar) {
+      btnLimpar.addEventListener('click', () => {
+        campoBusca.value = '';
+        aplicarBusca(true);
+        campoBusca.focus();
+      });
+    }
+  }
+
+  aplicarBusca(false);
 
   const btnVerMais = document.getElementById('btnVerMais');
   if (btnVerMais) {
