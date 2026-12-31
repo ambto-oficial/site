@@ -366,7 +366,6 @@ document.querySelectorAll('#footerYear').forEach(el => {
   function aplicarBusca(atualizarEndereco) {
     const q = campoBusca ? campoBusca.value.trim() : '';
     termos = normalizar(q).split(/\s+/).filter(Boolean);
-    if (btnLimpar) btnLimpar.classList.toggle('visivel', q.length > 0);
     renderPage();
     if (atualizarEndereco && window.history && history.replaceState) {
       const url = new URL(window.location.href);
@@ -375,10 +374,30 @@ document.querySelectorAll('#footerYear').forEach(el => {
     }
   }
 
+  const formBusca = document.getElementById('noticiasBusca');
+  const btnAbrir  = document.getElementById('buscaAbrir');
+
+  function abrirBusca(focar) {
+    if (!formBusca) return;
+    formBusca.classList.add('aberta');
+    campoBusca.tabIndex = 0;
+    if (btnAbrir) btnAbrir.setAttribute('aria-expanded', 'true');
+    // Foco na hora do clique: no celular, é isso que faz o teclado abrir.
+    if (focar) campoBusca.focus({ preventScroll: true });
+  }
+  function fecharBusca() {
+    if (!formBusca) return;
+    campoBusca.value = '';
+    aplicarBusca(true);
+    formBusca.classList.remove('aberta');
+    campoBusca.tabIndex = -1;
+    if (btnAbrir) { btnAbrir.setAttribute('aria-expanded', 'false'); btnAbrir.focus(); }
+  }
+
   if (campoBusca) {
     // Link direto para uma pesquisa: noticias.html?q=CAR
     const qInicial = new URLSearchParams(window.location.search).get('q');
-    if (qInicial) campoBusca.value = qInicial;
+    if (qInicial) { campoBusca.value = qInicial; abrirBusca(false); }
 
     let espera;
     campoBusca.addEventListener('input', () => {
@@ -387,15 +406,24 @@ document.querySelectorAll('#footerYear').forEach(el => {
     });
     campoBusca.addEventListener('keydown', e => {
       if (e.key === 'Enter') { e.preventDefault(); clearTimeout(espera); aplicarBusca(true); campoBusca.blur(); }
-      if (e.key === 'Escape' && campoBusca.value) { campoBusca.value = ''; aplicarBusca(true); }
+      if (e.key === 'Escape') { e.preventDefault(); fecharBusca(); }
     });
-    if (btnLimpar) {
-      btnLimpar.addEventListener('click', () => {
-        campoBusca.value = '';
-        aplicarBusca(true);
-        campoBusca.focus();
+    if (btnAbrir) {
+      btnAbrir.addEventListener('click', () => {
+        if (!formBusca.classList.contains('aberta')) { abrirBusca(true); return; }
+        if (campoBusca.value.trim()) { clearTimeout(espera); aplicarBusca(true); }
+        else fecharBusca();
       });
     }
+    if (btnLimpar) btnLimpar.addEventListener('click', fecharBusca);
+    // Clicar fora com o campo vazio fecha a busca.
+    document.addEventListener('click', e => {
+      if (formBusca && formBusca.classList.contains('aberta') && !formBusca.contains(e.target) && !campoBusca.value.trim()) {
+        formBusca.classList.remove('aberta');
+        campoBusca.tabIndex = -1;
+        if (btnAbrir) btnAbrir.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 
   aplicarBusca(false);
