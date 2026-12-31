@@ -29,7 +29,7 @@
     gtag('config', 'G-TN5VZJXFKW');
   </script>
 
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2" />
 </head>
 <body>
 
@@ -65,12 +65,23 @@
   <!-- ── NOTÍCIAS ── -->
   <section class="section">
     <div class="container">
+      <!-- Busca de notícias -->
+      <form class="noticias-busca" role="search" id="noticiasBusca" onsubmit="return false">
+        <label for="buscaNoticias">Pesquisar notícias</label>
+        <div class="noticias-busca-campo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="buscaNoticias" name="q" placeholder="Ex.: CAR, licenciamento, Naturatins" autocomplete="off" enterkeyhint="search" />
+          <button type="button" class="noticias-busca-limpar" id="buscaLimpar" aria-label="Limpar pesquisa">×</button>
+        </div>
+        <p class="noticias-busca-status" id="buscaStatus" aria-live="polite"></p>
+      </form>
+
       <!-- Notícia em destaque (gerada via JS) -->
       <div id="noticiaDestaque" style="margin-bottom:3rem"></div>
 
-      <div class="text-center" style="margin-bottom:2rem">
-        <p class="section-label">Todas as notícias</p>
-        <h2 class="section-title">Últimas <span>publicações</span></h2>
+      <div class="text-center" style="margin-bottom:2rem" id="noticiasCabecalho">
+        <p class="section-label" id="noticiasRotulo">Todas as notícias</p>
+        <h2 class="section-title" id="noticiasTitulo">Últimas <span>publicações</span></h2>
       </div>
 
       <div class="noticias-grid" id="noticiasGrid">
@@ -133,6 +144,6 @@
   </footer>
 
   <script src="assets/js/noticias.js?v=47"></script>
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>
